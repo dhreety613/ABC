@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'tourist_dashboard.dart';
+import 'admin_dashboard.dart';
+import 'local_admin_dashboard.dart';
 
 class SignInScreen extends StatefulWidget {
   final String role;
@@ -22,7 +24,10 @@ class _SignInScreenState extends State<SignInScreen> {
         otpSent = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("OTP sent to registered number")),
+        SnackBar(
+          content: Text("OTP sent to registered number"),
+          backgroundColor: Colors.green,
+        ),
       );
     }
   }
@@ -30,34 +35,67 @@ class _SignInScreenState extends State<SignInScreen> {
   void verifyOtp() {
     if (_otpController.text == "123456") {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Login Successful ✅")),
+        SnackBar(
+          content: Text("Login Successful"),
+          backgroundColor: Colors.green,
+        ),
       );
 
-      // Redirect based on role
       Future.delayed(Duration(seconds: 1), () {
+        // Dummy data for navigation, in a real app this would come from the backend
+        String userName = "Admin Name";
+        String userEmail = "admin@example.com";
+        String userPhone = "9876543210";
+
         if (widget.role == "Tourist") {
+          userName = "John Doe";
+          userEmail = "john@example.com";
+          userPhone = "9876543210";
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
               builder: (context) => TouristDashboard(
-                name: "John Doe",
-                email: "john@example.com",
-                phone: "9876543210",
+                name: userName,
+                email: userEmail,
+                phone: userPhone,
+              ),
+            ),
+          );
+        } else if (widget.role == "Local Administration") {
+          userName = "Local Admin"; // Example data for local admin
+          userEmail = "local.admin@example.com";
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => LocalAdminDashboard(
+                role: widget.role,
+                name: userName,
+                email: userEmail,
               ),
             ),
           );
         } else {
+          // This handles the "Central Administration" role
+          userName = "Central Admin";
+          userEmail = "central.admin@example.com";
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(
-              builder: (context) => AdminDashboard(role: widget.role),
+              builder: (context) => AdminDashboard(
+                role: widget.role,
+                name: userName,
+                email: userEmail,
+              ),
             ),
           );
         }
       });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Invalid OTP ❌")),
+        SnackBar(
+          content: Text("Invalid OTP"),
+          backgroundColor: Colors.red,
+        ),
       );
     }
   }
@@ -69,75 +107,188 @@ class _SignInScreenState extends State<SignInScreen> {
 
     if (widget.role == "Tourist") {
       inputLabel = "Aadhaar or Passport Number";
-      inputIcon = Icon(Icons.badge);
+      inputIcon = Icon(Icons.badge, color: Colors.grey.shade600);
     } else {
       inputLabel = "${widget.role} ID";
-      inputIcon = Icon(Icons.admin_panel_settings);
+      inputIcon = Icon(Icons.admin_panel_settings, color: Colors.grey.shade600);
     }
 
     return Scaffold(
+      backgroundColor: const Color(0xFF2E3B51),
       appBar: AppBar(
-        title: Text("${widget.role} Sign In"),
+        title: const Text(
+          "Sign In",
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
+        ),
         centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
-            Navigator.pop(context); // back to SignUp
+            Navigator.pop(context);
           },
         ),
       ),
-      body: Padding(
-        padding: EdgeInsets.all(16),
-        child: Column(
-          children: [
-            TextField(
-              controller: _idController,
-              decoration: InputDecoration(
-                labelText: inputLabel,
-                prefixIcon: inputIcon,
-              ),
+      body: Stack(
+        children: [
+          Positioned(
+            top: -50,
+            left: -50,
+            child: CustomPaint(
+              painter: CirclePainter(color: Colors.white.withOpacity(0.05)),
+              child: const SizedBox(width: 150, height: 150),
             ),
-            if (otpSent) ...[
-              SizedBox(height: 20),
-              TextField(
-                controller: _otpController,
-                decoration: InputDecoration(
-                  labelText: "Enter OTP",
-                  prefixIcon: Icon(Icons.lock),
+          ),
+          Positioned(
+            bottom: -80,
+            right: -80,
+            child: CustomPaint(
+              painter: CirclePainter(color: Colors.white.withOpacity(0.05)),
+              child: const SizedBox(width: 200, height: 200),
+            ),
+          ),
+          Positioned(
+            top: 100,
+            right: -30,
+            child: CustomPaint(
+              painter: CirclePainter(color: Colors.white.withOpacity(0.05)),
+              child: const SizedBox(width: 100, height: 100),
+            ),
+          ),
+          Positioned(
+            bottom: 50,
+            left: -40,
+            child: CustomPaint(
+              painter: CirclePainter(color: Colors.white.withOpacity(0.05)),
+              child: const SizedBox(width: 120, height: 120),
+            ),
+          ),
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text(
+                      "Welcome Back!",
+                      style: TextStyle(
+                        fontSize: 28,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      "Sign in to your ${widget.role.toLowerCase()} account",
+                      style: TextStyle(
+                        fontSize: 16,
+                        color: Colors.grey.shade400,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 40),
+                    Card(
+                      color: Colors.white.withOpacity(0.95),
+                      elevation: 8,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(24.0),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            TextField(
+                              controller: _idController,
+                              style: TextStyle(color: Colors.grey.shade800),
+                              decoration: InputDecoration(
+                                labelText: inputLabel,
+                                labelStyle: TextStyle(color: Colors.grey.shade600),
+                                prefixIcon: inputIcon,
+                                border: OutlineInputBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                  borderSide: BorderSide.none,
+                                ),
+                                filled: true,
+                                fillColor: Colors.grey.shade100,
+                              ),
+                            ),
+                            if (otpSent) ...[
+                              const SizedBox(height: 20),
+                              TextField(
+                                controller: _otpController,
+                                style: TextStyle(color: Colors.grey.shade800),
+                                decoration: InputDecoration(
+                                  labelText: "Enter OTP",
+                                  labelStyle: TextStyle(color: Colors.grey.shade600),
+                                  prefixIcon: Icon(Icons.lock, color: Colors.grey.shade600),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                    borderSide: BorderSide.none,
+                                  ),
+                                  filled: true,
+                                  fillColor: Colors.grey.shade100,
+                                ),
+                                keyboardType: TextInputType.number,
+                              ),
+                            ],
+                            const SizedBox(height: 30),
+                            ElevatedButton(
+                              onPressed: otpSent ? verifyOtp : sendOtp,
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: const Color(0xFF2E3B51),
+                                foregroundColor: Colors.white,
+                                minimumSize: const Size(double.infinity, 50),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                elevation: 5,
+                              ),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 12.0),
+                                child: Text(
+                                  otpSent ? "Verify OTP" : "Send OTP",
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-                keyboardType: TextInputType.number,
               ),
-            ],
-            SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: otpSent ? verifyOtp : sendOtp,
-              child: Text(otpSent ? "Verify OTP" : "Send OTP"),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-class AdminDashboard extends StatelessWidget {
-  final String role;
-
-  AdminDashboard({required this.role});
-
+class CirclePainter extends CustomPainter {
+  final Color color;
+  CirclePainter({required this.color});
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text("$role Dashboard"),
-        automaticallyImplyLeading: false,
-      ),
-      body: Center(
-        child: Text(
-          "Welcome to $role Dashboard 🎉",
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-        ),
-      ),
-    );
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..style = PaintingStyle.fill;
+    canvas.drawCircle(Offset(size.width / 2, size.height / 2), size.width / 2, paint);
+  }
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) {
+    return false;
   }
 }

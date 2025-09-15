@@ -32,7 +32,7 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
         otpSent = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("OTP sent to Admin’s registered phone")),
+        const SnackBar(content: Text("OTP sent to Admin’s registered phone")),
       );
     }
   }
@@ -43,12 +43,12 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
         kycDone = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Admin KYC Verified ✅")),
+        const SnackBar(content: Text("Admin KYC Verified")),
       );
       nextStep();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Invalid OTP ❌")),
+        const SnackBar(content: Text("Invalid OTP")),
       );
     }
   }
@@ -63,7 +63,7 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
       nextStep();
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Please fill all details")),
+        const SnackBar(content: Text("Please fill all details")),
       );
     }
   }
@@ -71,10 +71,10 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
   void completeSignUp() {
     if (agreeTerms && agreePrivacy) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("${widget.selectedRole} Registered 🎉")),
+        SnackBar(content: Text("${widget.selectedRole} Registered")),
       );
 
-      Future.delayed(Duration(seconds: 1), () {
+      Future.delayed(const Duration(seconds: 1), () {
         Navigator.pushReplacement(
           context,
           MaterialPageRoute(
@@ -84,7 +84,7 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
       });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("You must agree to all consents")),
+        const SnackBar(content: Text("You must agree to all consents")),
       );
     }
   }
@@ -108,125 +108,217 @@ class _AdminSignUpScreenState extends State<AdminSignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF2B3A55),
       appBar: AppBar(
-        title: Text("${widget.selectedRole} Sign Up"),
+        title: Text(
+          "${widget.selectedRole} Sign Up",
+          style: const TextStyle(color: Colors.white),
+        ),
         centerTitle: true,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         leading: IconButton(
-          icon: Icon(Icons.arrow_back),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
-            Navigator.pop(context); // back to Role Selection
+            Navigator.pop(context);
           },
         ),
       ),
-      body: Stepper(
-        type: StepperType.horizontal,
-        currentStep: currentStep,
-        onStepContinue: () {
-          if (currentStep == 0) {
-            otpSent && _otpController.text.isNotEmpty ? verifyOtp() : sendOtp();
-          } else if (currentStep == 1) {
-            savePersonalDetails();
-          } else if (currentStep == 2) {
-            completeSignUp();
-          }
-        },
-        onStepCancel: previousStep,
-        steps: [
-          Step(
-            title: Text("KYC"),
-            isActive: currentStep >= 0,
-            state: kycDone ? StepState.complete : StepState.indexed,
-            content: Column(
-              children: [
-                TextField(
-                  controller: _adminIdController,
-                  decoration: InputDecoration(
-                    labelText: "Admin ID",
-                    prefixIcon: Icon(Icons.admin_panel_settings),
-                  ),
-                ),
-                if (otpSent) ...[
-                  SizedBox(height: 20),
+      body: Theme(
+        data: ThemeData(
+          // Customize Stepper colors
+          canvasColor: const Color(0xFF2B3A55), // Stepper background
+          colorScheme: ColorScheme.fromSwatch().copyWith(
+            primary: const Color(0xFF1B263B), // Active step/continue button color
+            onSurface: Colors.white54, // Inactive step text color
+          ),
+        ),
+        child: Stepper(
+          type: StepperType.horizontal,
+          currentStep: currentStep,
+          onStepContinue: () {
+            if (currentStep == 0) {
+              otpSent && _otpController.text.isNotEmpty ? verifyOtp() : sendOtp();
+            } else if (currentStep == 1) {
+              savePersonalDetails();
+            } else if (currentStep == 2) {
+              completeSignUp();
+            }
+          },
+          onStepCancel: previousStep,
+          steps: [
+            Step(
+              title: const Text(
+                "KYC",
+                style: TextStyle(color: Colors.white),
+              ),
+              isActive: currentStep >= 0,
+              state: kycDone ? StepState.complete : StepState.indexed,
+              content: Column(
+                children: [
                   TextField(
-                    controller: _otpController,
+                    controller: _adminIdController,
+                    style: const TextStyle(color: Color(0xFF2B3A55)),
                     decoration: InputDecoration(
-                      labelText: "Enter OTP",
-                      prefixIcon: Icon(Icons.lock),
+                      labelText: "Admin ID",
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      fillColor: Colors.white,
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                      prefixIcon: const Icon(Icons.admin_panel_settings, color: Color(0xFF2B3A55)),
                     ),
-                    keyboardType: TextInputType.number,
+                  ),
+                  if (otpSent) ...[
+                    const SizedBox(height: 20),
+                    TextField(
+                      controller: _otpController,
+                      style: const TextStyle(color: Color(0xFF2B3A55)),
+                      decoration: InputDecoration(
+                        labelText: "Enter OTP",
+                        labelStyle: const TextStyle(color: Colors.grey),
+                        fillColor: Colors.white,
+                        filled: true,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: BorderSide.none,
+                        ),
+                        prefixIcon: const Icon(Icons.lock, color: Color(0xFF2B3A55)),
+                      ),
+                      keyboardType: TextInputType.number,
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            Step(
+              title: const Text("Details", style: TextStyle(color: Colors.white)),
+              isActive: currentStep >= 1,
+              state: detailsDone ? StepState.complete : StepState.indexed,
+              content: Column(
+                children: [
+                  TextField(
+                    controller: _nameController,
+                    style: const TextStyle(color: Color(0xFF2B3A55)),
+                    decoration: InputDecoration(
+                      labelText: "Full Name",
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      fillColor: Colors.white,
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _emailController,
+                    style: const TextStyle(color: Color(0xFF2B3A55)),
+                    decoration: InputDecoration(
+                      labelText: "Email",
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      fillColor: Colors.white,
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: _phoneController,
+                    style: const TextStyle(color: Color(0xFF2B3A55)),
+                    decoration: InputDecoration(
+                      labelText: "Phone Number",
+                      labelStyle: const TextStyle(color: Colors.grey),
+                      fillColor: Colors.white,
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(12),
+                        borderSide: BorderSide.none,
+                      ),
+                    ),
+                    keyboardType: TextInputType.phone,
                   ),
                 ],
-              ],
-            ),
-          ),
-          Step(
-            title: Text("Details"),
-            isActive: currentStep >= 1,
-            state: detailsDone ? StepState.complete : StepState.indexed,
-            content: Column(
-              children: [
-                TextField(
-                  controller: _nameController,
-                  decoration: InputDecoration(labelText: "Full Name"),
-                ),
-                SizedBox(height: 10),
-                TextField(
-                  controller: _emailController,
-                  decoration: InputDecoration(labelText: "Email"),
-                ),
-                SizedBox(height: 10),
-                TextField(
-                  controller: _phoneController,
-                  decoration: InputDecoration(labelText: "Phone Number"),
-                  keyboardType: TextInputType.phone,
-                ),
-              ],
-            ),
-          ),
-          Step(
-            title: Text("Consents"),
-            isActive: currentStep >= 2,
-            state: (agreeTerms && agreePrivacy)
-                ? StepState.complete
-                : StepState.indexed,
-            content: Column(
-              children: [
-                CheckboxListTile(
-                  value: agreeTerms,
-                  onChanged: (val) {
-                    setState(() => agreeTerms = val ?? false);
-                  },
-                  title: Text("I agree to the Terms & Conditions"),
-                ),
-                CheckboxListTile(
-                  value: agreePrivacy,
-                  onChanged: (val) {
-                    setState(() => agreePrivacy = val ?? false);
-                  },
-                  title: Text("I agree to the Privacy Policy"),
-                ),
-              ],
-            ),
-          ),
-        ],
-        controlsBuilder: (context, details) {
-          final isLastStep = currentStep == 2;
-          return Row(
-            children: [
-              if (currentStep != 0)
-                ElevatedButton(
-                  onPressed: details.onStepCancel,
-                  child: Text("Back"),
-                ),
-              SizedBox(width: 10),
-              ElevatedButton(
-                onPressed: details.onStepContinue,
-                child: Text(isLastStep ? "Complete Sign Up" : "Next"),
               ),
-            ],
-          );
-        },
+            ),
+            Step(
+              title: const Text("Consents", style: TextStyle(color: Colors.white)),
+              isActive: currentStep >= 2,
+              state: (agreeTerms && agreePrivacy) ? StepState.complete : StepState.indexed,
+              content: Column(
+                children: [
+                  CheckboxListTile(
+                    value: agreeTerms,
+                    onChanged: (val) {
+                      setState(() => agreeTerms = val ?? false);
+                    },
+                    title: const Text("I agree to the Terms & Conditions", style: TextStyle(color: Colors.white)),
+                    activeColor: const Color(0xFF1B263B),
+                    checkColor: Colors.white,
+                  ),
+                  CheckboxListTile(
+                    value: agreePrivacy,
+                    onChanged: (val) {
+                      setState(() => agreePrivacy = val ?? false);
+                    },
+                    title: const Text("I agree to the Privacy Policy", style: TextStyle(color: Colors.white)),
+                    activeColor: const Color(0xFF1B263B),
+                    checkColor: Colors.white,
+                  ),
+                ],
+              ),
+            ),
+          ],
+          controlsBuilder: (context, details) {
+            final isLastStep = currentStep == 2;
+            return Padding(
+              padding: const EdgeInsets.only(top: 20.0),
+              child: Row(
+                children: [
+                  if (currentStep != 0)
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: details.onStepCancel,
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: Colors.white,
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text("Back", style: TextStyle(color: Color(0xFF2B3A55))),
+                      ),
+                    ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: ElevatedButton(
+                      onPressed: details.onStepContinue,
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF1B263B),
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      child: Text(
+                        isLastStep ? "Complete Sign Up" : "Next",
+                        style: const TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          },
+        ),
       ),
     );
   }
 }
+

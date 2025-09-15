@@ -79,84 +79,132 @@ class _TouristDashboardState extends State<TouristDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: const Color(0xFF2B3A55), // Dark blue background color from the example
       appBar: AppBar(
-        title: const Text("Tourist Dashboard"),
+        title: const Text(
+          "Tourist Dashboard",
+          style: TextStyle(color: Colors.white), // White text for visibility
+        ),
         centerTitle: true,
-        automaticallyImplyLeading: false, // disable back to login
+        backgroundColor: Colors.transparent, // Transparent to use the body's background color
+        elevation: 0, // No shadow
+        automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             // Profile Card
+            const Text(
+              "Profile",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 10),
             Card(
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(15),
+                borderRadius: BorderRadius.circular(20), // Adds the bubble effect
               ),
+              color: Colors.white, // White card as in the example image
               elevation: 5,
               child: Padding(
                 padding: const EdgeInsets.all(16),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text("Profile",
-                        style: TextStyle(
-                            fontSize: 20, fontWeight: FontWeight.bold)),
-                    const Divider(),
                     ListTile(
-                      leading: const Icon(Icons.person, color: Colors.blue),
-                      title: Text(widget.name),
-                      subtitle: const Text("Name"),
+                      leading: const Icon(Icons.person, color: Color(0xFF2B3A55)),
+                      title: Text(widget.name, style: const TextStyle(color: Color(0xFF2B3A55))),
+                      subtitle: const Text("Name", style: TextStyle(color: Colors.grey)),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.email, color: Colors.blue),
-                      title: Text(widget.email),
-                      subtitle: const Text("Email"),
+                      leading: const Icon(Icons.email, color: Color(0xFF2B3A55)),
+                      title: Text(widget.email, style: const TextStyle(color: Color(0xFF2B3A55))),
+                      subtitle: const Text("Email", style: TextStyle(color: Colors.grey)),
                     ),
                     ListTile(
-                      leading: const Icon(Icons.phone, color: Colors.blue),
-                      title: Text(widget.phone),
-                      subtitle: const Text("Phone"),
+                      leading: const Icon(Icons.phone, color: Color(0xFF2B3A55)),
+                      title: Text(widget.phone, style: const TextStyle(color: Color(0xFF2B3A55))),
+                      subtitle: const Text("Phone", style: TextStyle(color: Colors.grey)),
                     ),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 20),
-
             // Travel History
-            const Text("Travel History",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 10),
-            ...travelHistory.map((trip) => Card(
-                  child: ListTile(
-                    leading: const Icon(Icons.flight_takeoff,
-                        color: Colors.green),
-                    title: Text(trip),
-                  ),
-                )),
-            const SizedBox(height: 20),
-
-            // Place ID Entry
-            const Text("Enter Place ID",
-                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-            const SizedBox(height: 10),
-            TextField(
-              controller: _placeIdController,
-              decoration: const InputDecoration(
-                labelText: "Place ID",
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.place),
+            const Text(
+              "Travel History",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
               ),
             ),
             const SizedBox(height: 10),
+            ...travelHistory.map(
+              (trip) => Padding(
+                padding: const EdgeInsets.only(bottom: 10.0),
+                child: Card(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(20), // Adds the bubble effect
+                  ),
+                  color: Colors.white, // White card as in the example image
+                  elevation: 3,
+                  child: ListTile(
+                    leading: const Icon(Icons.flight_takeoff, color: Color(0xFF2B3A55)),
+                    title: Text(trip, style: const TextStyle(color: Color(0xFF2B3A55))),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            // Place ID Entry
+            const Text(
+              "Enter Place ID",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w600,
+                color: Colors.white,
+              ),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _placeIdController,
+              style: const TextStyle(color: Color(0xFF2B3A55)),
+              decoration: InputDecoration(
+                labelText: "Place ID",
+                labelStyle: const TextStyle(color: Colors.grey),
+                fillColor: Colors.white, // White background for TextField
+                filled: true,
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  borderSide: BorderSide.none,
+                ),
+                prefixIcon: const Icon(Icons.place, color: Color(0xFF2B3A55)),
+              ),
+            ),
+            const SizedBox(height: 16),
             ElevatedButton(
               onPressed: submitPlaceId,
-              child: const Text("Submit"),
               style: ElevatedButton.styleFrom(
-                padding: const EdgeInsets.symmetric(vertical: 14),
-                textStyle: const TextStyle(fontSize: 18),
+                backgroundColor: const Color(0xFF1B263B),
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              child: const Text(
+                "Submit",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
             ),
           ],
