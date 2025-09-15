@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sihapp/screens/place_dashboard.dart'; // Make sure this path is correct
+import 'package:sihapp/screens/place_dashboard.dart';
 
 class TouristDashboard extends StatefulWidget {
   final String name;
@@ -79,15 +79,15 @@ class _TouristDashboardState extends State<TouristDashboard> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF2B3A55), // Dark blue background color from the example
+      backgroundColor: const Color(0xFF2B3A55),
       appBar: AppBar(
         title: const Text(
           "Tourist Dashboard",
-          style: TextStyle(color: Colors.white), // White text for visibility
+          style: TextStyle(color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: Colors.transparent, // Transparent to use the body's background color
-        elevation: 0, // No shadow
+        backgroundColor: Colors.transparent,
+        elevation: 0,
         automaticallyImplyLeading: false,
       ),
       body: SingleChildScrollView(
@@ -107,9 +107,9 @@ class _TouristDashboardState extends State<TouristDashboard> {
             const SizedBox(height: 10),
             Card(
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20), // Adds the bubble effect
+                borderRadius: BorderRadius.circular(20),
               ),
-              color: Colors.white, // White card as in the example image
+              color: Colors.white,
               elevation: 5,
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -151,9 +151,9 @@ class _TouristDashboardState extends State<TouristDashboard> {
                 padding: const EdgeInsets.only(bottom: 10.0),
                 child: Card(
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(20), // Adds the bubble effect
+                    borderRadius: BorderRadius.circular(20),
                   ),
-                  color: Colors.white, // White card as in the example image
+                  color: Colors.white,
                   elevation: 3,
                   child: ListTile(
                     leading: const Icon(Icons.flight_takeoff, color: Color(0xFF2B3A55)),
@@ -179,7 +179,7 @@ class _TouristDashboardState extends State<TouristDashboard> {
               decoration: InputDecoration(
                 labelText: "Place ID",
                 labelStyle: const TextStyle(color: Colors.grey),
-                fillColor: Colors.white, // White background for TextField
+                fillColor: Colors.white,
                 filled: true,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -204,6 +204,29 @@ class _TouristDashboardState extends State<TouristDashboard> {
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
+                ),
+              ),
+            ),
+            const SizedBox(height: 40),
+            // Logout Button
+            ElevatedButton(
+              onPressed: () {
+                Navigator.popUntil(context, (route) => route.isFirst);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                  side: const BorderSide(color: Color(0xFF2B3A55)),
+                ),
+              ),
+              child: const Text(
+                "Logout",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF2B3A55),
                 ),
               ),
             ),
