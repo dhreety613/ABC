@@ -71,7 +71,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
   void completeSignUp() {
     if (agreeTerms && agreePrivacy) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Registered as ${widget.selectedRole} 🎉")),
+        SnackBar(content: Text("Registered as ${widget.selectedRole}")),
       );
 
       Future.delayed(Duration(seconds: 1), () {
