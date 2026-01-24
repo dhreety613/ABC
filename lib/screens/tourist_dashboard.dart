@@ -101,7 +101,7 @@ class _TouristDashboardState extends State<TouristDashboard> {
               style: TextStyle(
                 fontSize: 24,
                 fontWeight: FontWeight.w600,
-                color: Colors.white,
+                color: Color.fromARGB(236, 255, 255, 255),
               ),
             ),
             const SizedBox(height: 10),
